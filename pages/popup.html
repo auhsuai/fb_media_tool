@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            width: 320px;
+            padding: 16px;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: #242526;
+            color: #E4E6EB;
+            margin: 0;
+        }
+        h2 { 
+            font-size: 20px; 
+            margin: 0 0 16px 0; 
+            color: #E4E6EB; 
+            font-weight: 700;
+        }
+        .header-divider {
+            height: 1px;
+            background: #3E4042;
+            margin-bottom: 16px;
+        }
+        .section { margin-bottom: 16px; }
+        label.primary { display: block; font-size: 15px; font-weight: 600; margin-bottom: 4px; color: #E4E6EB; }
+        .hint { font-size: 13px; color: #B0B3B8; margin-bottom: 8px; line-height: 1.4; }
+        
+        input, select {
+            width: 100%;
+            padding: 10px 12px;
+            background: #3A3B3C;
+            border: none;
+            color: #E4E6EB;
+            border-radius: 6px;
+            font-size: 15px;
+            box-sizing: border-box;
+            outline: none;
+            transition: box-shadow 0.2s;
+        }
+        input:focus, select:focus {
+            box-shadow: 0 0 0 2px #0866FF;
+        }
+        
+        /* Flexbox for shortcuts */
+        .shortcut-grid {
+            display: flex; 
+            gap: 8px;
+        }
+        .shortcut-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: #3A3B3C;
+            padding: 8px;
+            border-radius: 6px;
+            align-items: center;
+        }
+        .shortcut-item label {
+            font-size: 12px;
+            color: #B0B3B8;
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+        .shortcut-item input {
+            background: #242526;
+            text-align: center;
+            font-weight: bold;
+            padding: 8px 4px;
+            font-size: 16px;
+            text-transform: uppercase;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #0866FF;
+            border: none;
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 15px;
+            margin-top: 12px;
+            transition: background 0.2s;
+        }
+        button:hover { background: #1877F2; }
+    </style>
+</head>
+<body>
+    <h2>Cài đặt FB Media Pro</h2>
+    <div class="header-divider"></div>
+    
+    <div class="section">
+        <label class="primary">Tổ hợp phím tắt</label>
+        <div class="hint">Sử dụng phím Alt + phím bất kỳ dưới đây</div>
+        <div class="shortcut-grid">
+            <div class="shortcut-item">
+                <label>Cinema</label>
+                <input type="text" id="shortcutKey" placeholder="C" maxlength="1">
+            </div>
+            <div class="shortcut-item">
+                <label>PiP Mode</label>
+                <input type="text" id="pipKey" placeholder="P" maxlength="1">
+            </div>
+            <div class="shortcut-item">
+                <label>Bật Loop</label>
+                <input type="text" id="loopKey" placeholder="L" maxlength="1">
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <label class="primary">Thời gian tua (giây)</label>
+        <div class="hint">Áp dụng cho phím mũi tên Trái/Phải</div>
+        <input type="number" id="seekStep" min="1" max="60">
+    </div>
+
+    <div class="section">
+        <label class="primary">Tốc độ cuộn video</label>
+        <div class="hint">Tốc độ trượt lên/xuống giữa các video</div>
+        <select id="slideSpeed">
+            <option value="200">Nhanh & Mượt (200ms)</option>
+            <option value="350">Vừa phải (350ms)</option>
+            <option value="500">Chậm (500ms)</option>
+        </select>
+    </div>
+
+    <div class="section">
+        <label class="primary">Bước âm lượng (%)</label>
+        <div class="hint">Áp dụng cho phím mũi tên Lên/Xuống</div>
+        <input type="number" id="volStep" min="1" max="50">
+    </div>
+
+    <button id="saveBtn">Lưu thay đổi</button>
+
+    <script src="../js/popup.js"></script>
+</body>
+</html>

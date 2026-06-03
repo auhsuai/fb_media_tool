@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "FB Media Pro - Sniffer Edition",
+  "version": "2.2",
+  "action": {
+    "default_popup": "pages/popup.html"
+  },
+  "permissions": [
+    "tabs",
+    "activeTab",
+    "storage",
+    "downloads",
+    "webRequest",
+    "declarativeNetRequest",
+    "declarativeNetRequestFeedback"
+  ],
+  "host_permissions": [
+    "https://*.facebook.com/*",
+    "https://*.fbcdn.net/*"
+  ],
+  "background": {
+    "service_worker": "js/background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://*.facebook.com/*"],
+      "js": ["js/content.js"],
+      "css": ["css/content.css"],
+      "all_frames": true
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["pages/player.html", "css/player.css", "js/player.js"],
+      "matches": ["https://*.facebook.com/*"]
+    }
+  ]
+}

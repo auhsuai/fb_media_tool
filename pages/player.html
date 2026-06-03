@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>FB Media Pro - Ultra Player</title>
+    <link rel="stylesheet" href="../css/player.css">
+    <!-- Thêm Shaka Player để đọc link DASH/HLS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/shaka-player/4.3.5/shaka-player.compiled.js"></script>
+</head>
+<body>
+    <div class="player-container">
+        <header>
+            <h1 id="video-title">Facebook Video</h1>
+            <button id="download-btn" class="glass-btn">⬇ Tải xuống</button>
+        </header>
+        
+        <div class="video-wrapper">
+            <video id="main-video" controls autoplay></video>
+        </div>
+
+        <footer>
+            <p>Nguồn: facebook.com</p>
+            <p class="hint">Nhấn <strong>F</strong> để toàn màn hình</p>
+        </footer>
+    </div>
+    <script src="../js/player.js"></script>
+</body>
+</html>

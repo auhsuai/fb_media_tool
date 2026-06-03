@@ -1,0 +1,158 @@
+.fmp-floating-btn {
+    transition: all 0.3s ease;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.fmp-floating-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 8px 25px rgba(225, 29, 72, 0.6);
+}
+
+.fmp-cinema-btn {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+    backdrop-filter: blur(5px);
+}
+
+.fmp-cinema-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: white;
+}
+
+.fmp-cinema-btn.close {
+    background: rgba(239, 68, 68, 0.2);
+    border-color: rgba(239, 68, 68, 0.4);
+}
+
+.fmp-cinema-btn.close:hover {
+    background: rgba(239, 68, 68, 0.5);
+}
+
+/* Fullscreen / Cinema Mode Buttons */
+.fmp-video-wrapper {
+    position: relative !important;
+}
+
+.fmp-video-wrapper:hover .fmp-expand-btn,
+.fmp-video-wrapper:hover .fmp-speed-btn,
+.fmp-video-wrapper:hover .fmp-loop-btn {
+    opacity: 1;
+}
+
+.fmp-fs-btn {
+    position: absolute;
+    bottom: 24px;
+    right: 24px;
+    width: 40px;
+    height: 40px;
+    background: rgba(0, 0, 0, 0.25);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    z-index: 2147483647;
+    opacity: 0;
+    transition: opacity 0.3s ease, background 0.2s ease, transform 0.2s ease;
+    backdrop-filter: blur(2px);
+}
+
+.fmp-fs-btn:hover {
+    background: rgba(0, 0, 0, 0.45);
+    transform: scale(1.05);
+}
+
+.fmp-fs-btn svg {
+    width: 22px;
+    height: 22px;
+    stroke: white;
+}
+
+.fmp-speed-btn {
+    font-weight: bold;
+    font-size: 14px;
+    color: white;
+    user-select: none;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Volume Control */
+.fmp-vol-container {
+    position: absolute;
+    top: 24px;
+    left: 24px;
+    display: flex;
+    align-items: center;
+    background: rgba(40, 40, 40, 0.85); /* Màu nền xám đen đục giống ảnh */
+    border-radius: 9999px; /* Tròn tuyệt đối */
+    padding: 0;
+    transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
+    width: 44px; /* Chỉ hiện nút */
+    height: 44px;
+    overflow: hidden;
+    z-index: 2147483647;
+    box-sizing: border-box;
+}
+
+.fmp-cinema-vol {
+    opacity: 0;
+}
+
+.fmp-vol-container:hover {
+    width: 160px; /* Độ dài vừa đủ cho slider */
+}
+
+.fmp-vol-btn {
+    width: 44px;
+    height: 44px;
+    background: transparent;
+    border: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    outline: none;
+}
+
+.fmp-vol-btn svg {
+    width: 22px;
+    height: 22px;
+    stroke: white;
+}
+
+.fmp-vol-slider {
+    width: 90px;
+    margin-left: 4px;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.3s;
+    -webkit-appearance: none;
+    appearance: none;
+    background: rgba(255, 255, 255, 0.3);
+    height: 4px;
+    border-radius: 2px;
+    outline: none;
+    padding: 0;
+}
+
+.fmp-vol-container:hover .fmp-vol-slider {
+    opacity: 1;
+    transition-delay: 0.1s;
+}
+
+.fmp-vol-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 0 4px rgba(0,0,0,0.2);
+}
